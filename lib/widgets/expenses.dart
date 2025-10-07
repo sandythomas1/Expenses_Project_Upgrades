@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../models/expense.dart';
 import 'expenses_list/expenses_list.dart';
 import 'chart/chart.dart';
+import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 
 class Expenses extends StatefulWidget {
   const Expenses({super.key});
@@ -110,6 +111,24 @@ void _removeExpense(Expense expense) {
             ),
             Expanded(
               child: mainContent,
+          ),
+            int value = 0;
+            int? nullableValue;
+            bool positive = false;
+            bool loading = false;
+          AnimatedToggleSwitch<int?>.rolling(
+            allowUnlistedValues: true,
+            styleAnimationType: AnimationType.onHover,
+            current: nullableValue,
+            values: const [0, 1, 2, 3],
+            onChanged: (i) => setState(() => nullableValue = i),
+            iconBuilder: rollingIconBuilder,
+            customStyleBuilder: (context, local, global) {
+              final color = local.isValueListed
+                  ? null
+                  : Theme.of(context).colorScheme.error;
+              return ToggleStyle(borderColor: color, indicatorColor: color);
+            },
           ),
       ])
     );
