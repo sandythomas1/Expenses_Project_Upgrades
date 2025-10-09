@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import '../models/expense.dart';
 import 'expenses_list/expenses_list.dart';
 import 'chart/chart.dart';
-import 'package:animated_toggle_switch/animated_toggle_switch.dart';
+import 'package:toggle_switch/toggle_switch.dart';
 
 class Expenses extends StatefulWidget {
   const Expenses({super.key});
@@ -107,30 +107,42 @@ void _removeExpense(Expense expense) {
         Expanded(
           child: mainContent,
           ),
+        ToggleSwitch(
+            initialLabelIndex: 0,
+            totalSwitches: 3,
+            labels: ['America', 'Canada', 'Mexico'],
+            onToggle: (index) {
+              print('switched to: $index');
+            },
+          ),
         ],
-      ) : Row(children: [
+      ): Row(children: [
             Expanded(
               child: Chart(expenses: _registeredExpenses),
             ),
             Expanded(
               child: mainContent,
           ),
-
-          AnimatedToggleSwitch<int?>.rolling(
-            allowUnlistedValues: true,
-            styleAnimationType: AnimationType.onHover,
-            current: nullableValue,
-            values: const [0, 1, 2, 3],
-            onChanged: (i) => setState(() => nullableValue = i),
-            iconBuilder: rollingIconBuilder,
-            customStyleBuilder: (context, local, global) {
-              final color = local.isValueListed
-                  ? null
-                  : Theme.of(context).colorScheme.error;
-              return ToggleStyle(borderColor: color, indicatorColor: color);
+          ToggleSwitch(
+            initialLabelIndex: 0,
+            totalSwitches: 3,
+              icons: [
+                categoryIcons[Category.food],
+                categoryIcons[Category.travel],
+                categoryIcons[Category.leisure],
+                categoryIcons[Category.work]
+              ],
+              iconSize: 30.0,
+              borderWidth: 2.0,
+            isVertical: true,
+            activeBgColor: [Theme.of(context).colorScheme.primaryContainer],
+            activeFgColor: Theme.of(context).colorScheme.onPrimaryContainer,
+            inactiveBgColor: Theme.of(context).colorScheme.secondaryContainer,
+            inactiveFgColor: Theme.of(context).colorScheme.onSecondaryContainer,
+            onToggle: (index) {
             },
           ),
-      ])
+      ],)
     );
   }
 }
