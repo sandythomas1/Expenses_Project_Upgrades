@@ -73,9 +73,12 @@ void _removeExpense(Expense expense) {
 
   @override
   Widget build(BuildContext context) {
+    int value = 0;
+    int? nullableValue;
+    bool positive = false;
+    bool loading = false;
+    
     final width = MediaQuery.of(context).size.width;
-
-
 
     Widget mainContent = const Center(
       child: Text('No Expenses Found. Start adding some!'),
@@ -112,10 +115,7 @@ void _removeExpense(Expense expense) {
             Expanded(
               child: mainContent,
           ),
-            int value = 0;
-            int? nullableValue;
-            bool positive = false;
-            bool loading = false;
+
           AnimatedToggleSwitch<int?>.rolling(
             allowUnlistedValues: true,
             styleAnimationType: AnimationType.onHover,
