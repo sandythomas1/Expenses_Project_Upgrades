@@ -1,3 +1,6 @@
+//  https://pub.dev/packages/toggle_switch
+//   $ flutter pub add toggle_switch
+
 // need app bar, then chart, then expenses
 //import 'dart:math';
 import 'dart:math';
