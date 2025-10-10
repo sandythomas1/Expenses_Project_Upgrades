@@ -1,11 +1,13 @@
 // need app bar, then chart, then expenses
 //import 'dart:math';
+import 'dart:math';
 
 import 'package:expenses_project/widgets/new_expense.dart';
 import 'package:flutter/material.dart';
 import '../models/expense.dart';
 import 'expenses_list/expenses_list.dart';
 import 'chart/chart.dart';
+import 'package:toggle_switch/toggle_switch.dart';
 import 'expenses_list/Expense_Details.dart';
 
 class Expenses extends StatefulWidget {
@@ -18,19 +20,11 @@ class Expenses extends StatefulWidget {
 }
 
 class _ExpensesState extends State<Expenses> {
+  List<Expense> _shownExpenses = [];
+  Category? filterCategory;
+  int? findex;
+
   final List<Expense> _registeredExpenses = [
-    Expense(
-      title: 'Flutter Course',
-      amount: 19.99,
-      date: DateTime.now(),
-      category: Category.work,
-    ),
-    Expense(
-      title: 'Cinema',
-      amount: 15.69,
-      date: DateTime.now(),
-      category: Category.leisure,
-    ),
   ];
 
 void _openAddExpenseOverlay() {
@@ -45,6 +39,9 @@ void _openAddExpenseOverlay() {
 void _addExpense(Expense expense) {
   setState(() {
     _registeredExpenses.add(expense);
+    if (filterCategory == null || filterCategory == expense.category){
+      _shownExpenses.add(expense);
+    }
   });
 }
 
@@ -52,6 +49,7 @@ void _removeExpense(Expense expense) {
   final expenseIndex = _registeredExpenses.indexOf(expense);
   setState(() {
     _registeredExpenses.remove(expense);
+    _shownExpenses.remove(expense);
   });
   ScaffoldMessenger.of(context).clearSnackBars();
   ScaffoldMessenger.of(context).showSnackBar(
@@ -98,9 +96,9 @@ void _showExpenseDetails(Expense expense) async {
       child: Text('No Expenses Found. Start adding some!'),
     );
 
-    if (_registeredExpenses.isNotEmpty) {
+    if (_shownExpenses.isNotEmpty) {
       mainContent = ExpensesList(
-        expenses: _registeredExpenses,
+        expenses: _shownExpenses,
         onRemoveExpense: _removeExpense,
         onTapExpense: _showExpenseDetails, // Add this parameter
       );
@@ -122,15 +120,112 @@ void _showExpenseDetails(Expense expense) async {
         Expanded(
           child: mainContent,
           ),
+          ToggleSwitch(
+            totalSwitches: 4,
+            initialLabelIndex: findex,
+            doubleTapDisable: true,
+              icons: [
+                categoryIcons[Category.food],
+                categoryIcons[Category.travel],
+                categoryIcons[Category.leisure],
+                categoryIcons[Category.work]
+              ],
+              iconSize: 30.0,
+              borderWidth: 2.0,
+            activeBgColor: [Theme.of(context).colorScheme.primaryContainer],
+            activeFgColor: Theme.of(context).colorScheme.onPrimaryContainer,
+            inactiveBgColor: Theme.of(context).colorScheme.secondaryContainer,
+            inactiveFgColor: Theme.of(context).colorScheme.onSecondaryContainer,
+            onToggle: (index) {
+              setState(() {
+                if (index ==null){
+                  _shownExpenses = [];
+                  for(Expense expense in _registeredExpenses){
+                    _shownExpenses.add(expense);
+                  }
+                  filterCategory = null;
+                }
+                else{
+                  Category category = Category.food;
+                  if (index == 1) {
+                    category = Category.travel;
+                  }
+                  else if (index == 2) {
+                    category = Category.leisure;
+                  }
+                  else if (index == 3) {
+                    category = Category.work;
+                  }
+                  _shownExpenses = [];
+                  for (Expense expense in _registeredExpenses){
+                    if (expense.category == category){
+                      _shownExpenses.add(expense);
+                    }
+                  }
+                  filterCategory = category;
+                }
+                findex = index;
+              });
+            },
+          ),
         ],
-      ) : Row(children: [
+      ): Row(children: [
             Expanded(
               child: Chart(expenses: _registeredExpenses),
             ),
             Expanded(
               child: mainContent,
           ),
-      ])
+          ToggleSwitch(
+            totalSwitches: 4,
+            doubleTapDisable: true,
+            initialLabelIndex: findex,
+              icons: [
+                categoryIcons[Category.food],
+                categoryIcons[Category.travel],
+                categoryIcons[Category.leisure],
+                categoryIcons[Category.work]
+              ],
+              iconSize: 30.0,
+              borderWidth: 2.0,
+            isVertical: true,
+            activeBgColor: [Theme.of(context).colorScheme.primaryContainer],
+            activeFgColor: Theme.of(context).colorScheme.onPrimaryContainer,
+            inactiveBgColor: Theme.of(context).colorScheme.secondaryContainer,
+            inactiveFgColor: Theme.of(context).colorScheme.onSecondaryContainer,
+            onToggle: (index) {
+              setState(() {
+                if (index ==null){
+                  _shownExpenses = [];
+                  for(Expense expense in _registeredExpenses){
+                    _shownExpenses.add(expense);
+                  }
+                  filterCategory = null;
+                }
+                else{
+                  Category category = Category.food;
+                  if (index == 1) {
+                    category = Category.travel;
+                  }
+                  else if (index == 2) {
+                    category = Category.leisure;
+                  }
+                  else if (index == 3) {
+                    category = Category.work;
+                  }
+                  _shownExpenses = [];
+                  for (Expense expense in _registeredExpenses){
+                    if (expense.category == category){
+                      _shownExpenses.add(expense);
+                    }
+                  }
+                  filterCategory = category;
+                }
+                findex = index;
+              });
+            },
+          ),
+      ],)
     );
   }
 }
