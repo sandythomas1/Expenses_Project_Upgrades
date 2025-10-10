@@ -64,7 +64,12 @@ void _removeExpense(Expense expense) {
           setState(() {
             _registeredExpenses.insert(expenseIndex, expense);
             if (shownExpenseIndex != -1){
-              _shownExpenses.insert(shownExpenseIndex, expense);
+              if (shownExpenseIndex == 0){
+                _shownExpenses.insert(shownExpenseIndex, expense);
+              }
+              else{
+                _shownExpenses.insert(shownExpenseIndex, expense);
+              }
             }
           });
           // Navigate to the details page of the restored expense
@@ -85,8 +90,12 @@ void _showExpenseDetails(Expense expense) async {
   if (updatedExpense != null) {
     setState(() {
       final index = _registeredExpenses.indexWhere((e) => e.id == expense.id);
+      final showIndex = _shownExpenses.indexWhere((e) => e.id == expense.id);
       if (index != -1) {
         _registeredExpenses[index] = updatedExpense;
+      }
+      if (showIndex != -1){
+        _shownExpenses[showIndex] = updatedExpense;
       }
     });
   }
