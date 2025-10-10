@@ -8,6 +8,7 @@ import '../models/expense.dart';
 import 'expenses_list/expenses_list.dart';
 import 'chart/chart.dart';
 import 'package:toggle_switch/toggle_switch.dart';
+import 'expenses_list/Expense_Details.dart';
 
 class Expenses extends StatefulWidget {
   const Expenses({super.key});
@@ -56,16 +57,35 @@ void _removeExpense(Expense expense) {
       duration: const Duration(seconds: 3),
       content: const Text('Expense deleted'),
       action: SnackBarAction(
-        label: 'Undo', 
+        label: 'Undo',
+        // when pressing an an expense, it navigates to the details page of that expense
         onPressed: () {
           setState(() {
             _registeredExpenses.insert(expenseIndex, expense);
           });
+          // Navigate to the details page of the restored expense
         },
       ),
     ),
   );
 
+}
+
+void _showExpenseDetails(Expense expense) async {
+  final updatedExpense = await Navigator.of(context).push<Expense>(
+    MaterialPageRoute(
+      builder: (ctx) => ExpenseDetails(expense: expense),
+    ),
+  );
+  
+  if (updatedExpense != null) {
+    setState(() {
+      final index = _registeredExpenses.indexWhere((e) => e.id == expense.id);
+      if (index != -1) {
+        _registeredExpenses[index] = updatedExpense;
+      }
+    });
+  }
 }
 
   @override
@@ -80,6 +100,7 @@ void _removeExpense(Expense expense) {
       mainContent = ExpensesList(
         expenses: _shownExpenses,
         onRemoveExpense: _removeExpense,
+        onTapExpense: _showExpenseDetails, // Add this parameter
       );
     }
 
