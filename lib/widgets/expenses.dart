@@ -47,6 +47,7 @@ void _addExpense(Expense expense) {
 
 void _removeExpense(Expense expense) {
   final expenseIndex = _registeredExpenses.indexOf(expense);
+  final shownExpenseIndex = _shownExpenses.indexOf(expense);
   setState(() {
     _registeredExpenses.remove(expense);
     _shownExpenses.remove(expense);
@@ -62,6 +63,9 @@ void _removeExpense(Expense expense) {
         onPressed: () {
           setState(() {
             _registeredExpenses.insert(expenseIndex, expense);
+            if (shownExpenseIndex != -1){
+              _shownExpenses.insert(shownExpenseIndex, expense);
+            }
           });
           // Navigate to the details page of the restored expense
         },
