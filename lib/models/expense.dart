@@ -26,6 +26,7 @@ class Expense {
     required this.amount,
     required this.date,
     required this.category,
+    this.notes = '',
   }) : id = uuid.v4();
 
   final String id;
@@ -33,6 +34,27 @@ class Expense {
   final double amount;
   final DateTime date;
   final Category category;
+  final String notes;
+
+  String get formattedDate {
+    return formatter.format(date);
+  }
+
+  Expense copyWith({
+    String? title,
+    double? amount,
+    DateTime? date,
+    Category? category,
+    String? notes,
+  }) {
+    return Expense(
+      title: title ?? this.title,
+      amount: amount ?? this.amount,
+      date: date ?? this.date,
+      category: category ?? this.category,
+      notes: notes ?? this.notes,
+    );
+  }
 }
 
 class ExpenseBucket {
